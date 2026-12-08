@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d13j8hp4wkn66" path="res://Assets/scripts/UI scripts/select_length.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://cy3kxg13c3bkw" path="res://Assets/scripts/UI scripts/start_button.gd" id="2_5e717"]
 [ext_resource type="Script" uid="uid://c8rnyjdrf7ob7" path="res://Assets/scripts/UI scripts/select_timer.gd" id="3_mtlf8"]
+[ext_resource type="Script" uid="uid://bk61yve2ucloy" path="res://Scenes/font_button.gd" id="4_5e717"]
 
 [node name="Control" type="Control" unique_id=994263412]
 layout_mode = 3
@@ -89,6 +90,16 @@ offset_right = 326.0
 offset_bottom = 27.0
 text = "Timer"
 
+[node name="font_button" type="Button" parent="Panel/Control/PanelContainer/Control" unique_id=1319189828]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 91.0
+offset_right = 130.0
+offset_bottom = 131.0
+text = "Disable font"
+script = ExtResource("4_5e717")
+
 [connection signal="pressed" from="Panel/Control/PanelContainer/Control/start_button" to="Panel/Control/PanelContainer/Control/start_button" method="_on_pressed"]
 [connection signal="item_selected" from="Panel/Control/PanelContainer/Control/select_timer" to="Panel/Control/PanelContainer/Control/select_timer" method="_on_select_timer_item_selected"]
 [connection signal="item_selected" from="Panel/Control/PanelContainer/Control/select_length" to="Panel/Control/PanelContainer/Control/select_length" method="_on_item_selected"]
+[connection signal="pressed" from="Panel/Control/PanelContainer/Control/font_button" to="Panel/Control/PanelContainer/Control/font_button" method="_on_pressed"]
