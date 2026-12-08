@@ -1,0 +1,51 @@
+[gd_resource type="Theme" format=3 uid="uid://byj6y8g803bde"]
+
+[ext_resource type="Texture2D" uid="uid://cdm5bxtwea0dt" path="res://Assets/Sprites/button_sprite.png" id="1_65lvl"]
+[ext_resource type="Texture2D" uid="uid://dkps085hq0kk4" path="res://Assets/Sprites/button_focus.png" id="1_xwn2f"]
+[ext_resource type="Texture2D" uid="uid://c1ts6fm05r0ui" path="res://Assets/Sprites/background.png" id="2_tl586"]
+[ext_resource type="FontFile" uid="uid://c5c70tqssehy5" path="res://Assets/Sprites/antiquity-print.ttf" id="2_xn4lo"]
+[ext_resource type="Texture2D" uid="uid://bfcxoxoy4jilb" path="res://Assets/Sprites/control_panel.png" id="3_tl586"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_60ddj"]
+texture = ExtResource("1_xwn2f")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5e717"]
+texture = ExtResource("1_xwn2f")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u3b8j"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 0.0
+texture = ExtResource("1_65lvl")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i3ebs"]
+texture = ExtResource("2_tl586")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7iton"]
+texture = ExtResource("3_tl586")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[resource]
+default_font = ExtResource("2_xn4lo")
+default_font_size = 16
+Button/styles/focus = SubResource("StyleBoxTexture_60ddj")
+Button/styles/hover = SubResource("StyleBoxTexture_5e717")
+Button/styles/normal = SubResource("StyleBoxTexture_u3b8j")
+Panel/styles/panel = SubResource("StyleBoxTexture_i3ebs")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_7iton")

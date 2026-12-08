@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://buy5p12abhmry"]
+
+[ext_resource type="Script" uid="uid://d13j8hp4wkn66" path="res://Assets/scripts/UI scripts/select_length.gd" id="1_60ddj"]
+[ext_resource type="Script" uid="uid://cy3kxg13c3bkw" path="res://Assets/scripts/UI scripts/start_button.gd" id="2_5e717"]
+[ext_resource type="Script" uid="uid://c8rnyjdrf7ob7" path="res://Assets/scripts/UI scripts/select_timer.gd" id="3_mtlf8"]
+
+[node name="Control" type="Control" unique_id=994263412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1864305739]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 269.0
+
+[node name="Control" type="Control" parent="Panel" unique_id=1339057771]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/Control" unique_id=1728634336]
+layout_mode = 0
+offset_right = 417.0
+offset_bottom = 236.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(33, 15)
+offset_transform_visual_only = false
+
+[node name="Control" type="Control" parent="Panel/Control/PanelContainer" unique_id=676702953]
+layout_mode = 2
+
+[node name="start_button" type="Button" parent="Panel/Control/PanelContainer/Control" unique_id=243655130]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 144.0
+offset_right = 267.0
+offset_bottom = 182.0
+text = " Start game"
+alignment = 2
+script = ExtResource("2_5e717")
+
+[node name="select_timer" type="OptionButton" parent="Panel/Control/PanelContainer/Control" unique_id=592326903]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 29.0
+offset_right = 119.0
+offset_bottom = 67.0
+item_count = 4
+popup/item_0/text = "1:00"
+popup/item_0/id = 0
+popup/item_1/text = "2:00"
+popup/item_1/id = 1
+popup/item_2/text = "3:00"
+popup/item_2/id = 2
+popup/item_3/text = "0:30"
+popup/item_3/id = 3
+script = ExtResource("3_mtlf8")
+
+[node name="select_length" type="OptionButton" parent="Panel/Control/PanelContainer/Control" unique_id=949772109]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 30.0
+offset_right = 400.0
+offset_bottom = 68.0
+item_count = 3
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "6"
+popup/item_1/id = 1
+popup/item_2/text = "7"
+popup/item_2/id = 2
+script = ExtResource("1_60ddj")
+
+[node name="letter_label" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=993376491]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+text = "Letters"
+
+[node name="clock_label" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=1023934043]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 3.0
+offset_right = 326.0
+offset_bottom = 27.0
+text = "Timer"
+
+[connection signal="pressed" from="Panel/Control/PanelContainer/Control/start_button" to="Panel/Control/PanelContainer/Control/start_button" method="_on_pressed"]
+[connection signal="item_selected" from="Panel/Control/PanelContainer/Control/select_timer" to="Panel/Control/PanelContainer/Control/select_timer" method="_on_select_timer_item_selected"]
+[connection signal="item_selected" from="Panel/Control/PanelContainer/Control/select_length" to="Panel/Control/PanelContainer/Control/select_length" method="_on_item_selected"]

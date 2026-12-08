@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c1o2p2fbl6rdj"]
+
+[ext_resource type="Script" uid="uid://dtotfcu8emj0e" path="res://Assets/scripts/UI scripts/restart_button.gd" id="1_sqa5t"]
+[ext_resource type="Script" uid="uid://bhl1mnasehe4v" path="res://Assets/scripts/UI scripts/score_display.gd" id="2_6pp87"]
+[ext_resource type="Script" uid="uid://brdvdcsyfp6su" path="res://Assets/scripts/UI scripts/played_words_display.gd" id="3_k37ii"]
+
+[node name="GameEndScene" type="Control" unique_id=546196232]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1779849827]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 271.0
+
+[node name="Control" type="Control" parent="Panel" unique_id=1387425730]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/Control" unique_id=280590697]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 179.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(35, 35)
+offset_transform_visual_only = false
+
+[node name="Control" type="Control" parent="Panel/Control/PanelContainer" unique_id=1359870554]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="restart_button" type="Button" parent="Panel/Control/PanelContainer/Control" unique_id=1568488988]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 109.0
+offset_right = 246.0
+offset_bottom = 135.0
+text = "Restart "
+script = ExtResource("1_sqa5t")
+
+[node name="played_words_display" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=70428487]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 11.0
+offset_right = 386.0
+offset_bottom = 35.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 0)
+script = ExtResource("3_k37ii")
+
+[node name="final_score_display" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=681483079]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 21.0
+offset_right = 317.0
+offset_bottom = 45.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-160, 0)
+script = ExtResource("2_6pp87")

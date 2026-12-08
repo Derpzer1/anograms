@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cl110m4a7b3ct"]
+
+[ext_resource type="Script" uid="uid://cqdh7gnmncng0" path="res://Assets/scripts/game_scene.gd" id="1_x87qo"]
+[ext_resource type="Script" uid="uid://bl2rk6uytt26y" path="res://Assets/scripts/UI scripts/submit_button.gd" id="2_1ixah"]
+[ext_resource type="Script" uid="uid://dafbtevv5m8c6" path="res://Assets/scripts/generate_letters.gd" id="2_b6fju"]
+[ext_resource type="Script" uid="uid://du5dmygfcquj1" path="res://Scenes/delete_button.gd" id="3_7iton"]
+[ext_resource type="Script" uid="uid://dtbynsm8hfoxk" path="res://Assets/scripts/UI scripts/score.gd" id="3_rgj8m"]
+[ext_resource type="Script" uid="uid://cflle3y4cjo84" path="res://Assets/scripts/UI scripts/clock.gd" id="4_7iton"]
+[ext_resource type="Script" uid="uid://bo8bewmsi2erl" path="res://Assets/scripts/word_checker.gd" id="4_fiftr"]
+[ext_resource type="Script" uid="uid://c1m2vcsjd2iag" path="res://Assets/scripts/timer.gd" id="5_2fmhe"]
+
+[node name="GameScene" type="Control" unique_id=392846965 node_paths=PackedStringArray("letter_generator", "container", "submit_button", "delete_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x87qo")
+letter_generator = NodePath("letter_generator")
+container = NodePath("Panel/Control/PanelContainer/Control")
+submit_button = NodePath("Panel/Control/PanelContainer/Control/submit_button")
+delete_button = NodePath("Panel/Control/PanelContainer/Control/delete_button")
+
+[node name="Timer" type="Timer" parent="." unique_id=634202179]
+one_shot = true
+autostart = true
+script = ExtResource("5_2fmhe")
+
+[node name="letter_generator" type="Node" parent="." unique_id=163304203]
+script = ExtResource("2_b6fju")
+
+[node name="word_checker" type="Node" parent="." unique_id=2118527639 node_paths=PackedStringArray("submit_button", "word_display")]
+script = ExtResource("4_fiftr")
+submit_button = NodePath("../Panel/Control/PanelContainer/Control/submit_button")
+word_display = NodePath("../Panel/Control/PanelContainer/Control/word_display")
+
+[node name="Panel" type="Panel" parent="." unique_id=1193623647]
+layout_mode = 0
+offset_right = 481.0
+offset_bottom = 270.0
+
+[node name="Control" type="Control" parent="Panel" unique_id=1756078588]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/Control" unique_id=331323893]
+layout_mode = 0
+offset_left = 7.0
+offset_top = -27.0
+offset_right = 404.0
+offset_bottom = 138.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(36, 80)
+offset_transform_visual_only = false
+
+[node name="Control" type="Control" parent="Panel/Control/PanelContainer" unique_id=909134402]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="submit_button" type="Button" parent="Panel/Control/PanelContainer/Control" unique_id=2105512073 node_paths=PackedStringArray("word_display")]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 74.0
+offset_right = 233.0
+offset_bottom = 100.0
+offset_transform_enabled = true
+text = "Submit"
+script = ExtResource("2_1ixah")
+word_display = NodePath("../word_display")
+
+[node name="clock" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=237756483 node_paths=PackedStringArray("timer")]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 74.0
+offset_bottom = 20.0
+script = ExtResource("4_7iton")
+timer = NodePath("../../../../../Timer")
+
+[node name="delete_button" type="Button" parent="Panel/Control/PanelContainer/Control" unique_id=447444254 node_paths=PackedStringArray("word_display")]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 74.0
+offset_right = 159.0
+offset_bottom = 100.0
+offset_transform_enabled = true
+text = "<-"
+script = ExtResource("3_7iton")
+word_display = NodePath("../word_display")
+
+[node name="score_display" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=1393108651 node_paths=PackedStringArray("word_checker")]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 118.0
+offset_right = 216.0
+offset_bottom = 142.0
+offset_transform_visual_only = false
+script = ExtResource("3_rgj8m")
+word_checker = NodePath("../../../../../word_checker")
+
+[node name="word_display" type="Label" parent="Panel/Control/PanelContainer/Control" unique_id=978915708]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 23.0
+offset_right = 266.0
+offset_bottom = 62.0
